@@ -19,6 +19,15 @@ export function RecipeModal({ isOpen, onClose, onSave, initialData }: RecipeModa
   const [prepTime, setPrepTime] = useState('');
   const [difficulty, setDifficulty] = useState<Difficulty>('Médio');
 
+  const resetForm = () => {
+    setName('');
+    setCategoryEmoji('🍲');
+    setIngredients(['']);
+    setPrepMode(['']);
+    setPrepTime('');
+    setDifficulty('Médio');
+  };
+
   useEffect(() => {
     if (initialData) {
       setName(initialData.name);
@@ -33,15 +42,6 @@ export function RecipeModal({ isOpen, onClose, onSave, initialData }: RecipeModa
   }, [initialData, isOpen]);
 
   if (!isOpen) return null;
-
-  const resetForm = () => {
-    setName('');
-    setCategoryEmoji('🍲');
-    setIngredients(['']);
-    setPrepMode(['']);
-    setPrepTime('');
-    setDifficulty('Médio');
-  };
 
   const handleSave = () => {
     if (!name.trim() || !prepTime.trim()) return;
